@@ -1,0 +1,118 @@
+const forgetPasswordEmailBody = (option) => { return `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reset Password — SaleDee</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f8;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f8;padding:40px 0;">
+    <tr>
+      <td align="center">
+        <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
+
+          <!-- CARD -->
+          <tr>
+            <td style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+
+              <!-- HEADER -->
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="background:linear-gradient(135deg,#6d28d9 0%,#c026d3 100%);padding:36px 40px;text-align:center;">
+                    <div style="width:56px;height:56px;background:rgba(255,255,255,0.15);border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;">
+                      <span style="font-size:28px;">🔐</span>
+                    </div>
+                    <h1 style="color:#ffffff;margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:0.3px;">Reset Your Password</h1>
+                    <p style="color:rgba(255,255,255,0.75);margin:0;font-size:14px;">คำขอรีเซ็ตรหัสผ่านสำหรับบัญชี SaleDee ของคุณ</p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- BODY -->
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding:40px;">
+
+                    <p style="margin:0 0 8px;font-size:16px;color:#374151;">สวัสดี <strong style="color:#6d28d9;">${option.name}</strong> 👋</p>
+                    <p style="margin:0 0 24px;font-size:15px;color:#6b7280;line-height:1.6;">
+                      เราได้รับคำขอเปลี่ยนรหัสผ่านสำหรับบัญชี <strong>SaleDee</strong> ของคุณ<br/>
+                      กดปุ่มด้านล่างเพื่อดำเนินการต่อ
+                    </p>
+
+                    <!-- WARNING BOX -->
+                    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+                      <tr>
+                        <td style="background:#faf5ff;border:1px solid #e9d5ff;border-left:4px solid #a855f7;border-radius:8px;padding:14px 16px;">
+                          <p style="margin:0;font-size:13px;color:#7c3aed;">
+                            ⏱ ลิงก์นี้จะหมดอายุใน <strong>15 นาที</strong> — หากไม่ได้ขอรีเซ็ต ไม่ต้องดำเนินการใด
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- CTA BUTTON -->
+                    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:32px;">
+                      <tr>
+                        <td align="center">
+                          <a href="${option.resetLink}"
+                            style="display:inline-block;background:linear-gradient(135deg,#7c3aed,#c026d3);color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 40px;border-radius:10px;letter-spacing:0.3px;">
+                            🔑 รีเซ็ตรหัสผ่าน
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- FALLBACK LINK -->
+                    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+                      <tr>
+                        <td style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 16px;">
+                          <p style="margin:0 0 6px;font-size:12px;color:#9ca3af;">หากปุ่มด้านบนไม่ทำงาน คัดลอกลิงก์นี้:</p>
+                          <p style="margin:0;font-size:12px;color:#7c3aed;word-break:break-all;">${option.resetLink}</p>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <p style="margin:0;font-size:13px;color:#9ca3af;line-height:1.6;">
+                      หากคุณไม่ได้ขอรีเซ็ตรหัสผ่าน กรุณาติดต่อเราที่
+                      <a href="mailto:sineteenplusteenplus@gmail.com" style="color:#7c3aed;text-decoration:none;">sineteenplusteenplus@gmail.com</a>
+                    </p>
+
+                  </td>
+                </tr>
+              </table>
+
+              <!-- DIVIDER -->
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="border-top:1px solid #f3f4f6;padding:24px 40px;text-align:center;">
+                    <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#374151;">SaleDee Team</p>
+                    <p style="margin:0;font-size:12px;color:#9ca3af;">ขอบคุณที่ใช้บริการ SaleDee</p>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td style="padding:24px 0;text-align:center;">
+              <p style="margin:0;font-size:11px;color:#9ca3af;line-height:1.6;">
+                คุณได้รับอีเมลนี้เนื่องจากมีการขอรีเซ็ตรหัสผ่านสำหรับบัญชีของคุณ<br/>
+                &copy; ${new Date().getFullYear()} SaleDee. All Rights Reserved.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
+`; };
+
+module.exports = { forgetPasswordEmailBody };
